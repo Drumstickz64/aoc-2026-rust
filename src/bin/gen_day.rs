@@ -19,11 +19,11 @@ fn main() {
     let full_run = args.next().is_some_and(|s| s == "full");
 
     let input_file = if full_run {
-        "input.txt"
+        "input.txt".to_string()
     } else {
-        "test_input.txt"
+        format!("test_input{part}.txt")
     };
-    let input = fs::read_to_string(format!("src/bin/day1/{input_file}")).unwrap();
+    let input = fs::read_to_string(format!("src/bin/day{{DAY}}/{input_file}")).unwrap();
 
     if part == 1 {
         part1(&input);
