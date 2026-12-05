@@ -21,14 +21,14 @@ fn main() {
     let input_file = if full_run {
         "input.txt".to_string()
     } else {
-        format!("test_input{part}.txt")
+        format!("test_input{}.txt", if part == 1 { "" } else { "2" })
     };
     let input = fs::read_to_string(format!("src/bin/day{{DAY}}/{input_file}")).unwrap();
 
     if part == 1 {
-        part1(&input);
+        part1(input.trim());
     } else {
-        part2(&input);
+        part2(input.trim());
     }
 }
 
